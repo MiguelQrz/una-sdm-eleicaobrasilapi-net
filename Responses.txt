@@ -1,0 +1,27 @@
+PARTE 1
+Os dados ainda estão lá? 
+    Não, os dados são apagados pois vivem em cache, sendo excluídos logo após a finalização da execução. Em sistemas reais, como sites ou aplicativo, dados em caches não são
+    uma boa prática, visto que o sistema teria que pedir e registrar os dados do usuário sempre que este executasse o aplicativo.
+
+Tente realizar um POST enviando um objeto vazio. O que
+acontece?
+    O seguinte erro:
+            "status": 400,
+            "errors": {
+                "": [
+                "A non-empty request body is required."
+                ],
+                "candidato": [
+                "The candidato field is required."
+                ]
+            },
+
+Tente realizar um DELETE em um ID que não existe (ex: ID 99).
+Sua API retornou 204 No Content ou 404 Not Found? Qual seria o
+comportamento ideal para um sistema distribuído robusto?
+    Retorna 404. O ideal seria retornar um 404, juntamente de uma mensagem detalhada (Ex: "Não é possível excluir um ID inexistente.")
+
+Execute o método DELETE para o ID 1 duas vezes seguidas. 
+O resultado da segunda execução foi diferente da primeira no que diz respeito ao estado do banco de dados? o Isso prova que o DELETE é um método idempotente? Justifique.
+    Não, o estado do banco de dados após a segunda execução é o mesmo que após a primeira — o registro com ID 1 continua inexistente. Sim, isso demonstra que o método DELETE é idempotente.
+    Um método idempotente é aquele que, independentemente de quantas vezes seja executado com os mesmos parâmetros, produz o mesmo efeito no estado do sistema após a primeira execução.

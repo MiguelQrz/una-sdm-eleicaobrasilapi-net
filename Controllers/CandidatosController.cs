@@ -22,6 +22,11 @@ public class CandidatosController : ControllerBase
         context.SaveChanges();
         return NoContent();
     }
+    [HttpGet("/partido/{partido}")]
+    public ActionResult GetByPartido(string partido){
+        var candidatos = context.Candidatos.Where(c => c.Partido == partido).ToList();
+        return Ok(candidatos);
+    }
     [HttpGet]
     public ActionResult Get(){
         var candidatos = context.Candidatos.ToList();
@@ -29,13 +34,16 @@ public class CandidatosController : ControllerBase
     }
     [HttpPost]
     public ActionResult Post(Candidato candidato){
+        if (context.Candidatos.Any(c => c.Numero == candidato.Numero)){
+            return BadRequest("Número de candidato já existe.");
+        }
         context.Add(candidato);
         context.SaveChanges();
         return CreatedAtAction(nameof(Get), candidato);
     }
-    [HttpPut("(id)")]
+    [HttpPut("{id}")]
     public ActionResult Put(int id, Candidato candidato){
-        if (id != candidato.id){
+        if (id != candidato.id || context.Candidatos.Any(c => c.Numero == candidato.Numero)){
             return BadRequest();
         }
         context.Candidatos.Update(candidato);
